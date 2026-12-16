@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone</title>
+<style>
+body {
+  margin: 0;
+  background: #101323;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #202943;
+}
+h1 { color: #42d9ff; }
+.card {
+  margin: 30px auto;
+  padding: 25px;
+  max-width: 350px;
+  background: #202943;
+  border-radius: 18px;
+}
+button {
+  background: #13b981;
+  color: white;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+#score {
+  font-size: 35px;
+  color: #42d9ff;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 GameZone</h1>
+<p>عالم الألعاب الممتعة</p>
+</header>
+
+<div class="card">
+<h2>لعبة جمع النقاط</h2>
+<p>اضغط على الزر واجمع أكبر عدد من النقاط!</p>
+<div id="score">0</div>
+<br>
+<button onclick="addPoint()">اجمع نقطة 🎯</button>
+</div>
+
+<script>
+let score = 0;
+function addPoint() {
+  score++;
+  document.getElementById("score").innerText = score;
+}
+</script>
+
+</body>
+</html>
