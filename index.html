@@ -1,79 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameZone PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d1b;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#172b55,#25134c)}
-.logo{font-size:35px;font-weight:bold;color:#48d8ff}
-header p{color:#ccc}
-.container{max-width:950px;margin:auto;padding:20px}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
-.stat{background:#151e35;padding:17px 25px;border:1px solid #293858;border-radius:15px}
-.stat span{color:#48d8ff;font-weight:bold}
-h2{text-align:center;margin-top:30px}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-.game{background:linear-gradient(145deg,#182541,#11182b);border:1px solid #2b3d61;border-radius:18px;padding:22px 10px;text-align:center;cursor:pointer}
-.game:active{transform:scale(.97)}
-.emoji{font-size:38px}
-.game h3{font-size:20px}
-.game p{font-size:13px;color:#aab7d2}
-button{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(90deg,#07aee8,#14c7d9);color:white;font-size:16px;font-weight:bold;cursor:pointer;margin:7px}
-button:active{transform:scale(.96)}
-#play{margin-top:25px;background:#151e35;border:1px solid #304467;border-radius:20px;padding:22px;text-align:center;min-height:210px}
-#play h2{margin-top:5px}
-.result{font-size:23px;color:#50ddff;margin:18px}
-footer{text-align:center;padding:30px;color:#7786a7}
-@media(max-width:430px){.games{gap:9px}.game{padding:16px 5px}.logo{font-size:30px}}
+body{margin:0;background:#080b18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#10162c;border-bottom:1px solid #34345e}
+.logo{font-size:30px;font-weight:bold;color:#48dfff}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:15px}
+nav a{color:#ddd;text-decoration:none;padding:10px 16px;background:#171e38;border-radius:12px}
+.container{max-width:950px;margin:auto;padding:18px}
+.hero{padding:35px 20px;border-radius:25px;background:linear-gradient(135deg,#202c59,#35145d);border:1px solid #6652a8;text-align:center}
+.hero h1{font-size:32px}
+.hero p{color:#c2c9e8;line-height:1.9}
+button{border:0;border-radius:13px;padding:13px 20px;background:linear-gradient(90deg,#37d9ff,#64f1d0);color:#071426;font-weight:bold;font-size:16px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat,.game,.play{background:#141c35;border:1px solid #303b60;border-radius:18px;padding:18px;text-align:center}
+.stat strong{display:block;color:#48dfff;font-size:25px;margin-top:10px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.game{cursor:pointer;transition:.2s}
+.game:hover{transform:translateY(-4px);border-color:#49dfff}
+.emoji{font-size:48px;margin:10px}
+.game p{color:#aeb8d4;line-height:1.7}
+.play{margin-top:20px;min-height:190px}
+#result{color:#53e5ff;font-size:22px;margin:20px}
+input{padding:12px;border-radius:10px;border:1px solid #59658a;background:#080d20;color:white;width:130px;font-size:18px;text-align:center}
+footer{text-align:center;padding:30px;color:#8893b2}
+@media(max-width:500px){.games{grid-template-columns:1fr}.hero h1{font-size:26px}.stats{gap:6px}.stat{padding:12px 5px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🎮 GameZone PRO</div>
-<p>عالم التحدي والألعاب الممتعة</p>
+<div class="logo">GAMEZONE 🎮</div>
 </header>
 
-<div class="container">
-<div class="stats">
-<div class="stat">⭐ نقاطك: <span id="points">0</span></div>
-<div class="stat">🏆 مستواك: <span id="level">1</span></div>
+<nav>
+<a href="#home">الرئيسية 🏠</a>
+<a href="#games">الألعاب 🎮</a>
+<a href="#scores">إنجازاتي 🏆</a>
+</nav>
+
+<div class="container" id="home">
+<section class="hero">
+<h1>جاهز للتحدي؟ 👋</h1>
+<p>مرحباً بك في GameZone! اختبر ذكاءك وسرعتك وتركيزك مع مجموعة ألعاب ممتعة.</p>
+<button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">استكشف الألعاب ←</button>
+</section>
+
+<div class="stats" id="scores">
+<div class="stat">⭐ مجموع نقاطك<strong id="points">0</strong></div>
+<div class="stat">🏆 مستواك<strong id="level">1</strong></div>
+<div class="stat">🎯 الألعاب<strong>4</strong></div>
 </div>
 
-<h2>🔥 اختر لعبتك</h2>
+<h2 id="games">🔥 اكتشف الألعاب</h2>
 <div class="games">
 <div class="game" onclick="reaction()">
-<div class="emoji">⚡</div>
-<h3>سرعة البرق</h3>
-<p>اختبر سرعة رد فعلك</p>
+<div class="emoji">⚡</div><h3>سرعة البرق</h3>
+<p>اختبر سرعة رد فعلك.</p>
+<button>العب الآن</button>
 </div>
 <div class="game" onclick="memory()">
-<div class="emoji">🧠</div>
-<h3>اختبار الذاكرة</h3>
-<p>اكتشف الأزواج المتشابهة</p>
+<div class="emoji">🧠</div><h3>اختبار الذاكرة</h3>
+<p>اكتشف البطاقات المتشابهة.</p>
+<button>العب الآن</button>
 </div>
-<div class="game" onclick="target()">
-<div class="emoji">🎯</div>
-<h3>صائد النقاط</h3>
-<p>اجمع أكبر عدد خلال الوقت</p>
+<div class="game" onclick="guess()">
+<div class="emoji">🔢</div><h3>خمن الرقم</h3>
+<p>اكتشف الرقم السري.</p>
+<button>العب الآن</button>
 </div>
 <div class="game" onclick="mathGame()">
-<div class="emoji">🔢</div>
-<h3>تحدي الرياضيات</h3>
-<p>حل المسائل بسرعة</p>
+<div class="emoji">🎯</div><h3>تحدي الرياضيات</h3>
+<p>اختبر مهاراتك الحسابية.</p>
+<button>العب الآن</button>
 </div>
 </div>
 
-<div id="play">
+<section class="play" id="play">
 <h2>🎮 منطقة اللعب</h2>
 <p>اختر لعبة من الأعلى وابدأ التحدي!</p>
-</div>
+<div id="result"></div>
+<div id="controls"></div>
+</section>
 </div>
 
-<footer>GameZone PRO © 2026</footer>
+<footer>© 2026 GameZone PRO - جميع الحقوق محفوظة</footer>
 
 <script>
 let points=Number(localStorage.getItem("gzpoints"))||0;
@@ -82,92 +97,85 @@ document.getElementById("points").textContent=points;
 document.getElementById("level").textContent=Math.floor(points/100)+1;
 localStorage.setItem("gzpoints",points);
 }
-update();
-
-function reward(n){
-points+=n;
-update();
+function award(n){
+points+=n;update();
 }
-
+function show(title,message,controls=""){
+document.getElementById("play").scrollIntoView({behavior:"smooth"});
+document.getElementById("result").innerHTML="<h3>"+title+"</h3><p>"+message+"</p>";
+document.getElementById("controls").innerHTML=controls;
+}
+let timer;
 function reaction(){
-let p=document.getElementById("play");
-p.innerHTML='<h2>⚡ سرعة البرق</h2><p>اضغط ابدأ ثم انتظر اللون الأخضر!</p><button onclick="startReaction()">ابدأ</button><div id="react"></div>';
+show("⚡ سرعة البرق","اضغط ابدأ، وانتظر ظهور كلمة اضغط!");
+document.getElementById("controls").innerHTML='<button onclick="startReaction()">ابدأ</button>';
 }
 function startReaction(){
-let r=document.getElementById("react");
-r.innerHTML='<p>انتظر...</p>';
-let done=false;
-let delay=1500+Math.random()*3000;
-let timer=setTimeout(()=>{
-done=true;
-r.innerHTML='<button id="green" style="background:green">اضغط الآن!</button>';
-document.getElementById("green").onclick=()=>{
-let t=Math.round((Date.now()-start)/1);
-r.innerHTML='<div class="result">سرعتك: '+t+' ms</div>';
-reward(10);
-};
-},delay);
+clearTimeout(timer);
+show("انتظر...","لا تضغط حتى تظهر كلمة اضغط!");
+timer=setTimeout(()=>{
 let start=Date.now();
-r.onclick=()=>{
-if(!done){clearTimeout(timer);r.innerHTML="تسرعت! حاول مرة ثانية.";}
-};
+show("اضغط الآن!","اضغط الزر بسرعة!",'<button onclick="finishReaction('+start+')">اضغط!</button>');
+},1500+Math.random()*3000);
 }
-
+function finishReaction(start){
+let t=Date.now()-start;
+award(10);
+show("👏 ممتاز!","سرعتك "+t+" مللي ثانية. ربحت 10 نقاط.",'<button onclick="reaction()">العب مرة أخرى</button>');
+}
 function memory(){
-let p=document.getElementById("play");
-let icons=["🍎","🍌","🍇","🍓","🍎","🍌","🍇","🍓"];
-icons.sort(()=>Math.random()-.5);
-let first=null,lock=false,matches=0;
-p.innerHTML='<h2>🧠 اختبار الذاكرة</h2><div id="board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>';
-let board=document.getElementById("board");
-icons.forEach((icon,i)=>{
-let b=document.createElement("button");
-b.textContent="❓";
-b.style.fontSize="25px";
-b.onclick=()=>{
-if(lock||b.textContent!=="❓")return;
-b.textContent=icon;
-if(!first){first=b;return;}
-lock=true;
-if(first.textContent===b.textContent){
-matches++;
-first=null;lock=false;
-if(matches===4){reward(30);p.innerHTML+='<div class="result">أحسنت! ربحت 30 نقطة 🎉</div>';}
+let nums=[1,2,3,4,1,2,3,4].sort(()=>Math.random()-.5);
+let html=nums.map((n,i)=>'<button style="margin:5px;width:55px;height:55px" onclick="flip(this,'+n+')">❔</button>').join("");
+show("🧠 اختبار الذاكرة","اعثر على الأزواج المتشابهة.",'<div id="cards">'+html+'</div>');
+window.memoryOpen=null;window.memoryFound=0;
+}
+function flip(el,n){
+if(el.dataset.done||el.textContent!=="❔")return;
+el.textContent=n;
+if(!window.memoryOpen){window.memoryOpen={el,n};return;}
+if(window.memoryOpen.n===n){
+el.dataset.done="1";window.memoryOpen.el.dataset.done="1";
+window.memoryFound++;
+window.memoryOpen=null;
+if(window.memoryFound===4){
+award(20);
+document.getElementById("result").innerHTML="🏆 أحسنت! ربحت 20 نقطة";
+}
 }else{
-let old=first;
-first=null;
-setTimeout(()=>{old.textContent="❓";b.textContent="❓";lock=false;},700);
+let old=window.memoryOpen.el;
+window.memoryOpen=null;
+setTimeout(()=>{el.textContent="❔";old.textContent="❔";},700);
 }
-};
-board.appendChild(b);
-});
 }
-
-function target(){
-let p=document.getElementById("play");
-let score=0,time=15;
-p.innerHTML='<h2>🎯 صائد النقاط</h2><p>الوقت: <span id="time">15</span></p><p>نقاط الجولة: <span id="round">0</span></p><button id="hit">🎯 اضغط هنا</button>';
-let hit=document.getElementById("hit");
-hit.onclick=()=>{score++;document.getElementById("round").textContent=score;};
-let timer=setInterval(()=>{
-time--;
-document.getElementById("time").textContent=time;
-if(time<=0){clearInterval(timer);reward(score*2);p.innerHTML+='<div class="result">انتهت الجولة! ربحت '+score*2+' نقطة.</div>';}
-},1000);
+function guess(){
+window.secret=Math.floor(Math.random()*10)+1;
+window.tries=0;
+show("🔢 خمن الرقم","اختر رقماً من 1 إلى 10.",'<input id="guessInput" type="number" min="1" max="10" placeholder="رقمك"><button onclick="checkGuess()">تحقق</button>');
 }
-
+function checkGuess(){
+let v=Number(document.getElementById("guessInput").value);
+if(v<1||v>10){show("تنبيه","اكتب رقماً من 1 إلى 10.");return;}
+window.tries++;
+if(v===window.secret){
+award(15);
+show("🎉 صحيح!","ربحت 15 نقطة بعد "+window.tries+" محاولات.",'<button onclick="guess()">العب مرة أخرى</button>');
+}else{
+document.getElementById("result").textContent=v<window.secret?"الرقم أكبر! ⬆️":"الرقم أصغر! ⬇️";
+}
+}
 function mathGame(){
-let p=document.getElementById("play");
-let a=Math.floor(Math.random()*20)+1;
-let b=Math.floor(Math.random()*20)+1;
-p.innerHTML='<h2>🔢 تحدي الرياضيات</h2><p style="font-size:30px">'+a+' + '+b+' = ؟</p><input id="answer" type="number" style="padding:12px;width:120px;border-radius:8px"><br><button onclick="checkMath('+ (a+b) +')">تحقق</button><div id="feedback"></div>';
+window.a=Math.floor(Math.random()*20)+1;
+window.b=Math.floor(Math.random()*20)+1;
+show("🎯 تحدي الرياضيات",window.a+" + "+window.b+" = ?",'<input id="answer" type="number" placeholder="الإجابة"><button onclick="checkMath()">تحقق</button>');
 }
-function checkMath(correct){
-let value=Number(document.getElementById("answer").value);
-let f=document.getElementById("feedback");
-if(value===correct){f.textContent="إجابة صحيحة! +10 نقاط 🎉";reward(10);setTimeout(mathGame,1000);}
-else{f.textContent="حاول مرة ثانية 💪";}
+function checkMath(){
+if(Number(document.getElementById("answer").value)===window.a+window.b){
+award(10);show("👏 إجابة صحيحة!","ربحت 10 نقاط.",'<button onclick="mathGame()">السؤال التالي</button>');
+}else{
+document.getElementById("result").textContent="حاول مرة أخرى!";
 }
+}
+update();
 </script>
 </body>
 </html>
